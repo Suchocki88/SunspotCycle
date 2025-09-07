@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunspot Cycle Investigators - Standards Alignment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #8e44ad 0%, #3498db 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #8e44ad 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .selector-section {
+            background: #f8f9fc;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 2px solid #8e44ad;
+        }
+
+        .selector-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .state-selector {
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .state-selector:focus {
+            outline: none;
+            border-color: #8e44ad;
+            box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.2);
+        }
+
+        .standards-display {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .standards-header {
+            background: linear-gradient(135deg, #8e44ad 0%, #3498db 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .standards-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .standards-section {
+            margin-bottom: 25px;
+            background: #f8f9fc;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #8e44ad;
+        }
+
+        .standards-section h3 {
+            color: #8e44ad;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #8e44ad;
+            padding-bottom: 5px;
+        }
+
+        .standard-item {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .standard-code {
+            font-weight: bold;
+            color: #8e44ad;
+            font-size: 0.9rem;
+        }
+
+        .standard-text {
+            margin-top: 5px;
+            color: #555;
+        }
+
+        .activity-info {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #8e44ad;
+        }
+
+        .activity-info h3 {
+            color: #8e44ad;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            background: #f8f9fc;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .selector-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>☀️ Sunspot Cycle Investigators</h1>
+            <p>Standards Alignment Tool for Teachers</p>
+        </div>
+
+        <div class="content">
+            <div class="activity-info">
+                <h3>Activity Overview</h3>
+                <p><strong>Sunspot Cycle Investigators</strong> engages students in analyzing historical Wolf Number data from 1900-2020 to discover the 11-year sunspot cycle. Through progressive sampling techniques, teams learn how data resolution affects pattern recognition while investigating authentic solar physics data. Students connect their findings to space weather impacts on technology, satellite operations, and aurora predictions, developing both mathematical analysis skills and understanding of solar magnetic field behavior.</p>
+            </div>
+
+            <div class="selector-section">
+                <div class="selector-label">Select your state or standards framework:</div>
+                <select id="stateSelector" class="state-selector">
+                    <option value="">Choose your state...</option>
+                    <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                    <option value="california">California</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="florida">Florida</option>
+                    <option value="new_york">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="north_carolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                </select>
+            </div>
+
+            <div id="standardsDisplay" class="standards-display">
+                <!-- Standards content will be populated here -->
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Part of the Conceptual Academy Earth Science Field Journal Series</p>
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            ngss: {
+                title: "Next Generation Science Standards (NGSS)",
+                sections: {
+                    "High School Earth and Space Science": [
+                        {
+                            code: "HS-ESS1-1",
+                            text: "Develop a model based on evidence to illustrate the life span of the sun and the role of nuclear fusion in the sun's core to release energy that eventually reaches Earth in the form of radiation."
+                        },
+                        {
+                            code: "HS-ESS1-2",
+                            text: "Develop and use a model based on evidence to illustrate the life span of the sun and the role of nuclear fusion in the sun's core to release energy."
+                        },
+                        {
+                            code: "HS-ESS3-3",
+                            text: "Create a computational simulation to illustrate the relationships among management of natural resources, the sustainability of human populations, and biodiversity."
+                        }
+                    ],
+                    "Science & Engineering Practices": [
+                        {
+                            code: "Analyzing and Interpreting Data",
+                            text: "Students analyze historical Wolf Number data to identify patterns and make evidence-based predictions about solar activity."
+                        },
+                        {
+                            code: "Using Mathematics and Computational Thinking", 
+                            text: "Students use mathematical analysis to calculate cycle lengths, create graphs, and evaluate sampling rate effects."
+                        },
+                        {
+                            code: "Engaging in Argument from Evidence",
+                            text: "Students construct arguments about appropriate sampling rates and make predictions based on data analysis."
+                        }
+                    ],
+                    "Crosscutting Concepts": [
+                        {
+                            code: "Patterns",
+                            text: "Students identify cyclical patterns in solar activity and understand how pattern recognition depends on data resolution."
+                        },
+                        {
+                            code: "Cause and Effect",
+                            text: "Students investigate relationships between solar magnetic fields and sunspot formation, and between solar cycles and space weather."
+                        }
+                    ]
+                }
+            },
+            california: {
+                title: "California Science Standards",
+                sections: {
+                    "Earth Science": [
+                        {
+                            code: "ES 2a",
+                            text: "Students know the solar system formed from a nebular cloud of dust and gas approximately 4.6 billion years ago."
+                        },
+                        {
+                            code: "ES 2b",
+                            text: "Students know the evidence from Earth and moon rocks indicates that the solar system was formed from a nebular cloud."
+                        },
+                        {
+                            code: "ES 2d",
+                            text: "Students know the evidence for the dramatic effects that asteroid and comet impacts have had on the history of life on Earth."
+                        }
+                    ],
+                    "Investigation & Experimentation": [
+                        {
+                            code: "IE 1a",
+                            text: "Select and use appropriate tools and technology to perform tests, collect data, analyze relationships, and display data."
+                        },
+                        {
+                            code: "IE 1d",
+                            text: "Formulate explanations by using logic and evidence."
+                        },
+                        {
+                            code: "IE 1j",
+                            text: "Recognize the usefulness and limitations of models and theories as scientific representations of reality."
+                        }
+                    ]
+                }
+            },
+            texas: {
+                title: "Texas Essential Knowledge and Skills (TEKS)",
+                sections: {
+                    "Astronomy": [
+                        {
+                            code: "AST 3A",
+                            text: "Analyze the fusion processes that occur in main sequence stars and compare the mass, size, temperature, and luminosity of the Sun to other stars."
+                        },
+                        {
+                            code: "AST 3B",
+                            text: "Research and describe the characteristics of the Sun such as surface temperature, structure, magnetic field, and nuclear reactions."
+                        },
+                        {
+                            code: "AST 3C",
+                            text: "Investigate solar features such as sunspots, solar flares, and prominences and relate their effects on Earth."
+                        }
+                    ],
+                    "Earth and Space Science": [
+                        {
+                            code: "ESS 9A",
+                            text: "Research and describe the historical development of the theories of the origin of the universe and solar system."
+                        },
+                        {
+                            code: "ESS 9C",
+                            text: "Research and describe scientific hypotheses of the fate of the universe."
+                        }
+                    ]
+                }
+            },
+            florida: {
+                title: "Florida Science Standards",
+                sections: {
+                    "Earth/Space Science": [
+                        {
+                            code: "SC.912.E.5.4",
+                            text: "Explain the physical properties of the Sun and its relationship to Earth."
+                        },
+                        {
+                            code: "SC.912.E.5.6",
+                            text: "Develop logical connections through physical principles, including Kepler's and Newton's Laws about the relationships and the effects of Earth, Moon, and Sun on each other."
+                        },
+                        {
+                            code: "SC.912.E.5.7",
+                            text: "Relate the history of and explain the justification for future space exploration and continuing technology development."
+                        }
+                    ],
+                    "Nature of Science": [
+                        {
+                            code: "SC.912.N.1.1",
+                            text: "Define a problem based on a specific body of knowledge, ask questions, and form a testable hypothesis."
+                        },
+                        {
+                            code: "SC.912.N.1.6",
+                            text: "Describe how scientific inferences are drawn from scientific observations and provide examples from the content being studied."
+                        }
+                    ]
+                }
+            },
+            new_york: {
+                title: "New York State Science Standards",
+                sections: {
+                    "Earth Science": [
+                        {
+                            code: "ES 1.1d",
+                            text: "The Sun is a medium-sized star. The Sun is more than a million times greater in volume than Earth."
+                        },
+                        {
+                            code: "ES 1.1e",
+                            text: "Stars form when gravity causes clouds of molecules to contract until nuclear fusion of light elements into heavier ones occurs."
+                        },
+                        {
+                            code: "ES 1.2a",
+                            text: "Other stars are like the Sun but are so far away they look like points of light."
+                        }
+                    ],
+                    "Scientific Inquiry": [
+                        {
+                            code: "SI 1.2a",
+                            text: "Devise ways of making observations to test proposed explanations."
+                        },
+                        {
+                            code: "SI 1.3a",
+                            text: "Use various methods of representing and organizing observations and data."
+                        },
+                        {
+                            code: "SI 3.1a",
+                            text: "Interpretation of data leads to development of additional hypotheses, the formulation of generalizations, or explanations of natural phenomena."
+                        }
+                    ]
+                }
+            },
+            pennsylvania: {
+                title: "Pennsylvania Science Standards",
+                sections: {
+                    "Earth Sciences": [
+                        {
+                            code: "3.4.10.A",
+                            text: "Explain concepts about the universe and the solar system."
+                        },
+                        {
+                            code: "3.4.12.A",
+                            text: "Analyze the structure, origin and evolution of the universe and solar system."
+                        },
+                        {
+                            code: "3.4.12.B",
+                            text: "Analyze the origin, evolution and properties of stars."
+                        }
+                    ],
+                    "Scientific Inquiry": [
+                        {
+                            code: "3.2.10.A",
+                            text: "Apply the components of scientific processes to different types of investigations."
+                        },
+                        {
+                            code: "3.2.12.C",
+                            text: "Evaluate experimental information for accuracy and adherence to science processes."
+                        }
+                    ]
+                }
+            },
+            illinois: {
+                title: "Illinois Science Standards",
+                sections: {
+                    "Earth and Space Sciences": [
+                        {
+                            code: "HS-ESS1-1",
+                            text: "Develop a model based on evidence to illustrate the life span of the sun and the role of nuclear fusion in the sun's core to release energy."
+                        },
+                        {
+                            code: "HS-ESS1-2",
+                            text: "Develop and use a model based on evidence to illustrate the life span of the sun and the role of nuclear fusion."
+                        },
+                        {
+                            code: "HS-ESS1-3",
+                            text: "Communicate scientific ideas about the way stars, over their life cycle, produce elements."
+                        }
+                    ],
+                    "Science Practices": [
+                        {
+                            code: "Analyzing Data",
+                            text: "Students systematically analyze historical scientific data to identify patterns and make predictions."
+                        },
+                        {
+                            code: "Mathematical Thinking",
+                            text: "Students apply mathematical analysis to understand cyclical phenomena and evaluate data collection strategies."
+                        }
+                    ]
+                }
+            },
+            ohio: {
+                title: "Ohio Science Standards",
+                sections: {
+                    "Earth and Space Sciences": [
+                        {
+                            code: "ESS.ES.1",
+                            text: "The universe is composed of a variety of different objects, which are organized into systems, each of which develops according to accepted physical processes and laws."
+                        },
+                        {
+                            code: "ESS.ES.2",
+                            text: "The solar system is a collection of objects that are held in orbit around our sun by its gravitational pull on them."
+                        },
+                        {
+                            code: "ESS.ES.4",
+                            text: "The interactions between the hydrosphere and atmosphere drive the weather and climate system."
+                        }
+                    ],
+                    "Scientific Inquiry": [
+                        {
+                            code: "SI.A.2",
+                            text: "Design and conduct scientific investigations."
+                        },
+                        {
+                            code: "SI.A.5",
+                            text: "Develop descriptions, models, explanations and predictions."
+                        },
+                        {
+                            code: "SI.A.8",
+                            text: "Communicate and support a scientific argument."
+                        }
+                    ]
+                }
+            },
+            georgia: {
+                title: "Georgia Science Standards",
+                sections: {
+                    "Astronomy": [
+                        {
+                            code: "SASt2a",
+                            text: "Describe the physical features of the Sun."
+                        },
+                        {
+                            code: "SASt2b",
+                            text: "Explain how the Sun generates energy through nuclear fusion."
+                        },
+                        {
+                            code: "SASt2c",
+                            text: "Relate sunspot cycles to solar energy output and their possible effects on Earth's climate and satellite communications."
+                        }
+                    ],
+                    "Mathematical Applications": [
+                        {
+                            code: "SASt2d",
+                            text: "Analyze data and identify patterns in astronomical phenomena."
+                        }
+                    ]
+                }
+            },
+            north_carolina: {
+                title: "North Carolina Science Standards",
+                sections: {
+                    "Earth/Environmental Science": [
+                        {
+                            code: "EEn.1.1.1",
+                            text: "Explain the use of technology and digital tools as a scientific process skill."
+                        },
+                        {
+                            code: "EEn.1.1.2",
+                            text: "Develop, use and refine models to understand or represent phenomena, processes and relationships."
+                        },
+                        {
+                            code: "EEn.1.1.3",
+                            text: "Explain how the formation of the solar system resulted in planets at different distances from the sun with different physical and chemical properties."
+                        }
+                    ],
+                    "Scientific Investigation": [
+                        {
+                            code: "EEn.1.1.4",
+                            text: "Explain how incoming solar radiation, ocean currents, and land masses affect weather and climate."
+                        }
+                    ]
+                }
+            },
+            michigan: {
+                title: "Michigan Science Standards",
+                sections: {
+                    "Earth Science": [
+                        {
+                            code: "HS-ESS1-1",
+                            text: "Develop a model based on evidence to illustrate the life span of the sun and the role of nuclear fusion in the sun's core to release energy."
+                        },
+                        {
+                            code: "HS-ESS1-2",
+                            text: "Develop and use a model based on evidence to illustrate the life span of the sun and the role of nuclear fusion."
+                        },
+                        {
+                            code: "HS-ESS1-3",
+                            text: "Communicate scientific ideas about the way stars, over their life cycle, produce elements."
+                        }
+                    ],
+                    "Engineering Design": [
+                        {
+                            code: "HS-ETS1-3",
+                            text: "Evaluate a solution to a complex real-world problem based on prioritized criteria and trade-offs that account for a range of constraints."
+                        }
+                    ]
+                }
+            }
+        };
+
+        document.getElementById('stateSelector').addEventListener('change', function() {
+            const selectedState = this.value;
+            const displayDiv = document.getElementById('standardsDisplay');
+            
+            if (selectedState && standardsData[selectedState]) {
+                displayStandards(selectedState);
+                displayDiv.style.display = 'block';
+            } else {
+                displayDiv.style.display = 'none';
+            }
+        });
+
+        function displayStandards(state) {
+            const data = standardsData[state];
+            const displayDiv = document.getElementById('standardsDisplay');
+            
+            let html = `
+                <div class="standards-header">
+                    <h2>${data.title}</h2>
+                    <p>Standards addressed by the Sunspot Cycle Investigators activity</p>
+                </div>
+            `;
+            
+            for (const [sectionName, standards] of Object.entries(data.sections)) {
+                html += `
+                    <div class="standards-section">
+                        <h3>${sectionName}</h3>
+                `;
+                
+                standards.forEach(standard => {
+                    html += `
+                        <div class="standard-item">
+                            <div class="standard-code">${standard.code}</div>
+                            <div class="standard-text">${standard.text}</div>
+                        </div>
+                    `;
+                });
+                
+                html += `</div>`;
+            }
+            
+            displayDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
